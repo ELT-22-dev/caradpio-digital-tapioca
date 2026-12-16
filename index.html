@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tapioca &amp; Tapioca | Cardápio</title>
-  <meta name="description" content="Cardápio da Tapioca &amp; Tapioca: tapiocas salgadas e doces, açaí na tigela e na barca, sucos gelados e caldo de cana.">
+  <meta name="description" content="Cardápio da Tapioca &amp; Tapioca: tapiocas salgadas e doces, pastéis fritos, açaí na tigela e na barca, sucos gelados e caldo de cana.">
   <meta name="theme-color" content="#efe3d3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e2520f'/%3E%3Cpath d='M8 40a24 24 0 0 1 48 0z' fill='%23fff'/%3E%3Cpath d='M10 44h44' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,6 +18,7 @@
 
       <nav class="tabs" aria-label="Seções do cardápio">
         <a href="#tapiocas">Tapiocas</a>
+        <a href="#pasteis">Pastéis</a>
         <a href="#acai">Açaí</a>
         <a href="#bebidas">Bebidas</a>
       </nav>
@@ -73,7 +74,39 @@
         </article>
       </section>
 
-      <section class="menu flip" id="acai" aria-labelledby="t-acai">
+      <section class="menu flip" id="pasteis" aria-labelledby="t-pasteis">
+        <header class="intro">
+          <h2 id="t-pasteis"><span>Pastéis</span> <span>crocantes</span></h2>
+          <p class="tagline">De queijo, carne ou frango com Catupiry.</p>
+        </header>
+
+        <article class="card bright feature pastel-queijo">
+          <div class="photo"><img src="fotos/pastel-queijo.webp" width="893" height="445" alt="Pastel de queijo aberto ao meio, com o queijo derretido esticando" loading="lazy"></div>
+          <div class="info">
+            <h3>Pastel<br>de Queijo</h3>
+            <p class="desc">Queijo derretido que estica</p>
+            <p class="price">R$ 00,00</p>
+          </div>
+        </article>
+        <article class="card deep pastel-carne">
+          <div class="photo"><img src="fotos/pastel-carne.webp" width="526" height="310" alt="Pastel de carne moída aberto ao meio" loading="lazy"></div>
+          <div class="info">
+            <h3>Carne</h3>
+            <p class="desc">moída e<br>temperada</p>
+            <p class="price">R$ 00,00</p>
+          </div>
+        </article>
+        <article class="card bright pastel-frango-catupiry">
+          <div class="photo"><img src="fotos/pastel-frango-catupiry.webp" width="931" height="350" alt="Pastel de frango desfiado com Catupiry aberto ao meio" loading="lazy"></div>
+          <div class="info">
+            <h3>Frango com<br>Catupiry</h3>
+            <p class="desc">desfiado<br>e cremoso</p>
+            <p class="price">R$ 00,00</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="menu" id="acai" aria-labelledby="t-acai">
         <header class="intro">
           <h2 id="t-acai"><span>Açaí</span> <span>na tigela</span></h2>
           <p class="tagline">Com banana, morango, granola e leite em pó.</p>
@@ -105,7 +138,7 @@
         </article>
       </section>
 
-      <section class="menu" id="bebidas" aria-labelledby="t-bebidas">
+      <section class="menu flip" id="bebidas" aria-labelledby="t-bebidas">
         <header class="intro">
           <h2 id="t-bebidas"><span>Bebidas</span> <span>geladas</span></h2>
           <p class="tagline">Suco de fruta, caldo de cana e açaí batido no copo.</p>
