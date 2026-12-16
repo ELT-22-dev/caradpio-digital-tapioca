@@ -223,13 +223,14 @@ h3 {
   align-items: center;
   height: calc(60 * var(--u));
   margin-top: calc(34 * var(--u));
-  padding-left: calc(28 * var(--u));
+  padding-left: calc(16 * var(--u));
   border-radius: calc(30 * var(--u));
   background: var(--deep);
-  font: 300 calc(14 * var(--u)) / calc(17.5 * var(--u)) "Montserrat", system-ui, sans-serif;
+  font: 300 calc(12.5 * var(--u)) / calc(17 * var(--u)) "Montserrat", system-ui, sans-serif;
 }
-.contact__item { display: flex; align-items: center; gap: calc(10 * var(--u)); white-space: nowrap; }
-.place { margin-left: calc(26 * var(--u)); }
+.contact__item { display: flex; align-items: center; gap: calc(8 * var(--u)); white-space: nowrap; }
+@media (hover: hover) { .contact__item:hover { text-decoration: underline; text-underline-offset: .2em; } }
+.place { margin-left: calc(14 * var(--u)); }
 .dot, .social a {
   display: grid;
   place-items: center;
@@ -243,14 +244,14 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(14 * var(--u));
-  width: calc(179 * var(--u));
+  gap: calc(8 * var(--u));
+  width: calc(134 * var(--u));
   height: 100%;
   margin-left: auto;
   border-radius: inherit;
   background: var(--bright);
 }
-.social a { width: calc(36 * var(--u)); height: calc(36 * var(--u)); color: var(--bright); }
+.social a { width: calc(32 * var(--u)); height: calc(32 * var(--u)); color: var(--bright); }
 @media (hover: hover) { .social a:hover { background: #fff; } }
 
 /* ---------- Celular: uma coluna, cards na largura toda ---------- */
@@ -282,11 +283,12 @@ h3 {
     margin-top: 20px;
     padding: 24px 0 0;
     border-radius: 32px;
-    font-size: 16px;
+    font-size: clamp(14.5px, 4.1cqw, 16px);
     line-height: 1.5;
   }
-  .contact__item, .place { gap: 14px; margin: 0; padding: 0 24px; }
-  .dot { width: 44px; height: 44px; }
+  .contact__item, .place { gap: 12px; margin: 0; padding: 0 14px 0 18px; white-space: normal; }
+  .cep { white-space: nowrap; }
+  .dot { width: 42px; height: 42px; }
   .social { width: 100%; height: 80px; gap: 20px; }
   .social a { width: 48px; height: 48px; }
 }
