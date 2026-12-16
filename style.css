@@ -1,0 +1,285 @@
+@font-face {
+  font-family: "Anek Latin";
+  src: url("fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/montserrat.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+/* ---------- Cores: uma família por seção ----------
+   --bright e --deep são os fundos dos cards; --title é a palavra colorida do título. */
+:root {
+  --cream: #efe3d3;
+  --ink: #11110f;
+  --bright: #d4460d;
+  --deep: #4a1908;
+  --title: #f26419;
+}
+#acai, .tabs [href="#acai"]       { --bright: #6f2080; --deep: #35103f; --title: #bb66cf; }
+#bebidas, .tabs [href="#bebidas"] { --bright: #14703f; --deep: #0b3d24; --title: #43b06d; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  background: var(--cream);
+  color: var(--cream);
+  font-family: "Anek Latin", system-ui, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: auto; }
+svg { display: block; fill: currentColor; }
+svg[fill="none"] { fill: none; }
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+/* A arte tem 736 de largura. --u é 1 unidade dela,
+   então tudo cresce e encolhe junto, na mesma proporção. */
+.page { container-type: inline-size; max-width: 900px; margin: 0 auto; }
+.sheet {
+  --u: calc(100cqw / 736);
+  --pad: calc(52 * var(--u));
+  --radius: calc(50 * var(--u));
+  margin: calc(34.5 * var(--u)) calc(43.5 * var(--u));
+  padding-bottom: calc(52 * var(--u));
+  background: var(--ink);
+  border-radius: var(--radius);
+}
+main, .contact { margin-inline: var(--pad); }
+
+/* ---------- Capa e abas ---------- */
+.cover img { border-radius: var(--radius) var(--radius) 0 0; }
+.tabs {
+  position: sticky;
+  z-index: 5;
+  top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(6 * var(--u));
+  width: calc(420 * var(--u));
+  margin: calc(-30 * var(--u)) auto 0;
+  padding: calc(6 * var(--u));
+  background: var(--ink);
+  border-radius: 99px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .45);
+}
+.tabs a {
+  display: grid;
+  place-items: center;
+  height: calc(46 * var(--u));
+  border-radius: 99px;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  transition: background-color .25s;
+}
+.tabs a[aria-current] { background: var(--bright); }
+@media (hover: hover) { .tabs a:not([aria-current]):hover { background: var(--deep); } }
+
+/* ---------- Seções ---------- */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(24 * var(--u)) calc(31 * var(--u));
+  padding-top: calc(44 * var(--u));
+}
+/* espaço para a barra de abas não cobrir o começo da seção */
+.menu + .menu { padding-top: calc(66 * var(--u)); scroll-margin-top: calc(14 * var(--u)); }
+/* bebidas e tigelas passam da borda do card: mais respiro entre as linhas */
+#bebidas, #acai { row-gap: calc(38 * var(--u)); }
+.menu.flip .intro { order: 1; padding-left: calc(6 * var(--u)); }
+.menu.flip .pop { order: 2; }
+
+.intro { display: flex; flex-direction: column; justify-content: center; }
+h2 { font-weight: 800; text-transform: uppercase; white-space: nowrap; line-height: .9; }
+h2 span { display: block; margin-left: -.05em; font-size: calc(var(--fs) * var(--u)); }
+h2 span:first-child { color: var(--title); }
+#tapiocas h2 span { --fs: 69; }
+#tapiocas h2 span + span { --fs: 56; }
+#acai h2 span { --fs: 118; }
+#acai h2 span + span { --fs: 52; margin-top: .2em; }
+#bebidas h2 span { --fs: 63; }
+#bebidas h2 span + span { --fs: 59; }
+.tagline {
+  max-width: calc(225 * var(--u));
+  margin-top: calc(14 * var(--u));
+  font-size: calc(18 * var(--u));
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  --r: calc(36 * var(--u));
+  position: relative;
+  isolation: isolate;
+  height: calc(192 * var(--u));
+  border-radius: var(--r);
+}
+.card.bright { background: var(--bright); }
+.card.deep { background: var(--deep); }
+
+/* onda clara no canto inferior direito */
+.card:not(.feature)::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(rgb(255 255 255 / .22) calc(77 * var(--u)), rgb(255 255 255 / 0) calc(180 * var(--u)));
+  -webkit-mask: radial-gradient(circle calc(132 * var(--u)) at calc(150 * var(--u)) calc(209 * var(--u)), #000 99.5%, transparent);
+  mask: radial-gradient(circle calc(132 * var(--u)) at calc(150 * var(--u)) calc(209 * var(--u)), #000 99.5%, transparent);
+}
+
+/* Foto: --w é a largura, --x e --y a posição dentro do card. */
+.photo {
+  --over: 0;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+/* .pop deixa a foto passar do topo do card */
+.pop .photo {
+  --over: 34;
+  top: calc(-34 * var(--u));
+  border-radius: 0 0 var(--r) var(--r);
+}
+.photo img {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc((var(--y) + var(--over)) * var(--u));
+  width: calc(var(--w) * var(--u));
+  filter: drop-shadow(calc(5 * var(--u)) calc(3 * var(--u)) calc(9 * var(--u)) rgb(0 0 0 / .45));
+  transition: scale .5s cubic-bezier(.2, .7, .2, 1), rotate .5s cubic-bezier(.2, .7, .2, 1);
+}
+.photo img { --w: 272; --x: -128; --y: 3; }
+.tapioca-frango-catupiry img { --w: 304; --x: -23; --y: 143; }
+.acai-barca img              { --w: 322; --x: -30; --y: 116; }
+.acai-batido img             { --w: 142; --x: 106; --y: 52; }
+.acai-pequeno img            { --w: 190; --x: -54; --y: 20; }
+.acai-medio img              { --w: 216; --x: -54; --y: -20; }
+.suco-laranja img            { --w: 154; --x: -20; --y: -20; }
+.suco-maracuja img           { --w: 172; --x: -40; --y: -20; }
+.suco-morango img            { --w: 178; --x: -44; --y: -24; }
+.suco-caju img               { --w: 184; --x: -50; --y: -20; }
+.suco-abacaxi-hortela img    { --w: 176; --x: -38; --y: -22; }
+.caldo-de-cana img           { --w: 202; --x: -70; --y: -20; }
+
+.info {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(14 * var(--u)) calc(20 * var(--u)) calc(11 * var(--u));
+  text-align: right;
+}
+h3 {
+  font-size: calc(23 * var(--u));
+  font-weight: 800;
+  line-height: calc(27 * var(--u));
+  text-transform: uppercase;
+}
+.desc { margin-top: calc(5 * var(--u)); font-size: calc(18 * var(--u)); line-height: calc(19 * var(--u)); }
+.price { margin-top: auto; font-size: calc(23 * var(--u)); font-weight: 800; line-height: calc(30 * var(--u)); }
+
+.feature { --r: calc(38 * var(--u)); height: calc(325 * var(--u)); }
+.feature .info { padding: calc(20 * var(--u)) calc(24 * var(--u)); text-align: left; }
+.feature h3 { font-size: calc(27 * var(--u)); line-height: calc(29 * var(--u)); }
+.feature .price { margin-top: calc(6 * var(--u)); font-size: calc(26 * var(--u)); }
+
+/* copo alto: o preço desce para o pé do card */
+.acai-batido .price { margin-top: auto; font-size: calc(24 * var(--u)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .card:hover .photo img { scale: 1.05; rotate: -2deg; }
+  }
+  /* a foto desliza para o lugar enquanto o card entra na tela */
+  @supports (animation-timeline: view()) {
+    .card:not(.feature) .photo img {
+      animation: chegar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes chegar { from { translate: -22% 0; } }
+  }
+}
+
+/* ---------- Rodapé ---------- */
+.contact {
+  display: flex;
+  align-items: center;
+  height: calc(60 * var(--u));
+  margin-top: calc(34 * var(--u));
+  padding-left: calc(28 * var(--u));
+  border-radius: calc(30 * var(--u));
+  background: var(--deep);
+  font: 300 calc(14 * var(--u)) / calc(17.5 * var(--u)) "Montserrat", system-ui, sans-serif;
+}
+.contact__item { display: flex; align-items: center; gap: calc(10 * var(--u)); white-space: nowrap; }
+.place { margin-left: calc(26 * var(--u)); }
+.dot, .social a {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cream);
+}
+.dot { width: calc(28 * var(--u)); height: calc(28 * var(--u)); color: var(--deep); }
+.dot svg, .social svg { width: 64%; }
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14 * var(--u));
+  width: calc(179 * var(--u));
+  height: 100%;
+  margin-left: auto;
+  border-radius: inherit;
+  background: var(--bright);
+}
+.social a { width: calc(36 * var(--u)); height: calc(36 * var(--u)); color: var(--bright); }
+@media (hover: hover) { .social a:hover { background: #fff; } }
+
+/* ---------- Celular: uma coluna, cards na largura toda ---------- */
+@media (max-width: 620px) {
+  .page { max-width: 460px; }
+  .sheet {
+    --u: calc((100cqw - 52px) / 257);
+    --pad: 16px;
+    --radius: 34px;
+    margin: 10px;
+    padding-bottom: 16px;
+  }
+  .tabs { top: 8px; width: auto; margin: -18px 16px 0; padding: 5px; gap: 4px; }
+  .tabs a { height: 46px; font-size: 17px; }
+
+  .menu { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 36px; }
+  .menu + .menu { padding-top: 66px; scroll-margin-top: 6px; }
+  #bebidas, #acai { row-gap: 36px; }
+  #bebidas .intro, #acai .intro { margin-bottom: -20px; }
+  .menu.flip .intro { order: 0; padding-left: 0; }
+  .tagline { max-width: none; font-size: 18px; margin-top: 10px; }
+
+  .contact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    height: auto;
+    margin-top: 20px;
+    padding: 24px 0 0;
+    border-radius: 32px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .contact__item, .place { gap: 14px; margin: 0; padding: 0 24px; }
+  .dot { width: 44px; height: 44px; }
+  .social { width: 100%; height: 80px; gap: 20px; }
+  .social a { width: 48px; height: 48px; }
+}
