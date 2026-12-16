@@ -164,9 +164,9 @@ h2 span:first-child { color: var(--title); }
 }
 .photo img { --w: 272; --x: -128; --y: 3; }
 .tapioca-frango-catupiry img { --w: 304; --x: -23; --y: 143; }
-.pastel-queijo img           { --w: 300; --x: -22; --y: 146; }
-.pastel-carne img            { --w: 200; --x: -22; --y: 54; }
-.pastel-frango-catupiry img  { --w: 340; --x: -164; --y: 64; }
+.pastel-queijo img           { --w: 268; --x: -5; --y: 135; }
+.pastel-carne img            { --w: 262; --x: -107; --y: 66; }
+.pastel-frango-catupiry img  { --w: 262; --x: -107; --y: 71; }
 .acai-barca img              { --w: 322; --x: -30; --y: 116; }
 .acai-batido img             { --w: 142; --x: 106; --y: 52; }
 .acai-pequeno img            { --w: 190; --x: -54; --y: 20; }
